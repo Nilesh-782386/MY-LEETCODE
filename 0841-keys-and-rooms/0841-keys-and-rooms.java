@@ -1,33 +1,44 @@
 class Solution {
 
-    void dfs( int start ,List<List<Integer>> rooms ,  boolean visit[] ){
-
-        visit[start] = true;
+     static  void  bfs( int st , List<List<Integer>> rooms , boolean visit[] , int n ){
 
 
-        for( int val : rooms.get(start)){
-            if(!visit[val]){
+      Queue<Integer>q = new LinkedList<>();
 
-                visit[val] = true;
-                dfs(val , rooms , visit);
-            }
+      q.add(st);
+      visit[st] = true;
+
+      while(!q.isEmpty()){
+
+        int top = q.poll();
+
+        for( int num : rooms.get(top)){
+         
+         if(!visit[num]){
+            visit[num] = true;
+            q.add(num);
+         }
         }
-    }
+      }
+
+
+     }
     public boolean canVisitAllRooms(List<List<Integer>> rooms) {
-
-
-       boolean visit[]   = new boolean[rooms.size()];
-
-
-       visit[0] = true;
-
-       dfs(0 , rooms , visit);
-
-    for( boolean  b : visit){
         
-        if(!b) return b;
-    }
 
-    return  true;
-    }
+        int n = rooms.size();
+
+        boolean visited[] =  new boolean[n];
+        bfs(0 , rooms , visited , n );
+
+
+
+        for(boolean flag  : visited){
+
+            if(!flag) return  flag;
+        }
+
+        return true;
+
+            }
 }
