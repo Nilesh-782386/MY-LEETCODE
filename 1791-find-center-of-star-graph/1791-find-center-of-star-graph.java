@@ -1,26 +1,33 @@
 class Solution {
-    public int findCenter(int[][] arr) {
+    public int findCenter(int[][] edges) {
 
-       int n = arr.length;
-       int en[] = new int[n+2];
-     for(int i = 0;i<arr.length;i++){
-        int a = arr[i][0];
-        int b = arr[i][1];
-        en[b]++;
-        en[a]++;
+
+    int n = edges.length;
+
+    int max = 0;
+      for( int i =0;i<n;i++){
         
-     } 
+        int u = edges[i][0];
+        int v = edges[i][1];
+        max = Math.max( max ,Math.max( u , v));
+      }
 
-     int max = 0;
-      int k = 0;
-     for( int  i = 0;i<en.length;i++){
-    if(en[i] > max){
-        max = en[i];
-        k = i;
-    }
-    
-     }
-     return  k;
+        int end[] = new  int[max+1];
+         for( int i =0;i<n;i++){
+        
+        int u = edges[i][0];
+        int v = edges[i][1];
+      end[u]++;
+      end[v]++;
+         }
 
+     
+      for( int i = 1;i<end.length;i++){
+       
+       if(end[i] == n) return i;
+      }
+
+      return 0;
+      
     }
 }
